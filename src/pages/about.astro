@@ -3,50 +3,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config';
 ---
 
-<BaseLayout title="关于" description="关于 Hi-Jiajun (KiLiminal) 与这个技术工作台。">
+<BaseLayout title="关于" description="关于 KiLiminal (Hi-Jiajun) 与这个技术博客。">
   <div class="article-header">
-    <p class="hero-kicker">ABOUT · {SITE.location}</p>
-    <h1>关于我</h1>
+    <p class="page-kicker">{SITE.location}</p>
+    <h1>关于</h1>
   </div>
 
-  <div class="prose">
-    <p>
-      你好，我是 <strong>{SITE.author}</strong>，坐标中国四川眉山。
-      我把 GitHub 和这个博客当成公开工作台，记录那些自己从零写起、或者在真实硬件上反复折腾验证的项目与工程笔记。
-    </p>
+  <div class="article-main">
+    <div class="prose">
+      <p>
+        你好，我是 <strong>{SITE.author}</strong>，目前在四川眉山。既是学生也是独立开发者，平时喜欢动手研究偏底层的系统问题，把日常踩过的坑、真机验证通过的方案以及还没走通的边界整理在这里。
+      </p>
 
-    <h2>我在折腾什么</h2>
-    <ul>
-      <li><strong>用户态网络数据面</strong>：FD.io VPP 的 PPPoE 客户端插件（<code>vpp-pppoeclient</code>）与基于 VPP 的路由器原型 <code>VectorOS</code>。</li>
-      <li><strong>内核驱动与系统移植</strong>：MediaTek MT792x 原生 IO80211 macOS 驱动（<code>AirportMtk-macOS</code>）、ConnectX-3 Pro IOKit 驱动（<code>ConnectX3-macOS</code>）以及 Zen 5 / B850 黑苹果实测边界记录。</li>
-      <li><strong>移动终端内核与无线研究</strong>：小米 15S Pro（<code>dijun</code> / XRING O1）设备树还原与 GKI 6.18 KMI/CRC 门禁（<code>dijun-kernel-devicetree</code>）、MT6639 Wi-Fi 7 能力验证（<code>mt6639-wifi7-dijun</code>）。</li>
-      <li><strong>GPU 与 AI 工程工具</strong>：基于 Vulkan 复刻 Metal 计算语义的 <code>metal-api-emulator</code>，以及多 Key 路由网关 <code>tavily-router</code> 等小工具。</li>
-    </ul>
+      <h2>主要关注的方向</h2>
+      <ul>
+        <li><strong>网络与家庭网关</strong>：编写 FD.io VPP 用户态 PPPoE 拨号插件（<code>vpp-pppoeclient</code>）、声明式网关分流规则流水线（<code>msrouter-rules</code>），并向上游 <code>landscape</code> 持续贡献 eBPF NAT 与路由补丁。</li>
+        <li><strong>Antigravity 与开发工具</strong>：开发多智能体调度侧栏（<code>agy-control-tower</code>）、Linux 无头 Sway 零抢焦点桌面沙箱（<code>agy-computer-use</code>）以及长会话熔断落盘插件（<code>agy-note-offload</code>）。</li>
+        <li><strong>内核驱动与桌面适配</strong>：移植联发科 MT792x 原生 macOS Wi-Fi 驱动（<code>AirportMtk-macOS</code>）、ConnectX-3 万兆网卡 IOKit 驱动（<code>ConnectX3-macOS</code>）及 Zen 5 平台实测记录。</li>
+        <li><strong>移动终端与图形计算</strong>：小米 15S Pro（玄戒 O1）设备树分层还原与 6.18 模块构建链（<code>xiaomi-dijun-devicetree</code>）、MT6639 Wi-Fi 7 多机型验证，以及基于 Vulkan 模拟 Metal 计算接口的 <code>metal-api-emulator</code>。</li>
+      </ul>
 
-    <h2>联系方式与主页</h2>
-    <ul>
-      <li>GitHub：<a href={SITE.github} target="_blank" rel="noopener noreferrer">{SITE.github}</a></li>
-      <li>Bilibili：<a href={SITE.bilibili} target="_blank" rel="noopener noreferrer">{SITE.bilibili}</a></li>
-      <li>Email：<a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-      <li>RSS（全部）：<a href="/rss.xml">https://hi-jiajun.github.io/rss.xml</a></li>
-      <li>RSS（手写原创）：<a href="/rss-manual.xml">https://hi-jiajun.github.io/rss-manual.xml</a></li>
-      <li>RSS（AI 生成）：<a href="/rss-ai.xml">https://hi-jiajun.github.io/rss-ai.xml</a></li>
-    </ul>
+      <h2>联系与订阅</h2>
+      <ul>
+        <li>GitHub：<a href={SITE.github} target="_blank" rel="noopener noreferrer">{SITE.github}</a></li>
+        <li>Bilibili：<a href={SITE.bilibili} target="_blank" rel="noopener noreferrer">{SITE.bilibili}</a></li>
+        <li>邮箱：<a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li>全部文章订阅：<a href="/rss.xml">https://hi-jiajun.github.io/rss.xml</a></li>
+        <li>手写笔记订阅：<a href="/rss-manual.xml">https://hi-jiajun.github.io/rss-manual.xml</a></li>
+        <li>自动整理订阅：<a href="/rss-ai.xml">https://hi-jiajun.github.io/rss-ai.xml</a></li>
+      </ul>
 
-    <h2>赞助支持</h2>
-    <p>如果这里的开源项目或文章对你有帮助，欢迎请我喝杯咖啡：</p>
-    <details class="toc-mobile" style="display:block;">
-      <summary>展开微信 / 支付宝赞赏码</summary>
-      <div class="grid-2" style="margin-top: 1rem;">
-        <div class="card" style="text-align: center;">
-          <img src={SITE.sponsor.wechatQr} alt="微信赞赏码" width="220" loading="lazy" />
-          <p><strong>微信 · WeChat</strong></p>
+      <h2>赞赏支持</h2>
+      <p>如果这里的开源项目或记录恰好帮到了你，欢迎请我喝杯咖啡：</p>
+      <details class="toc-mobile" style="display:block; margin-top: 0.75rem;">
+        <summary>展开微信 / 支付宝赞赏码</summary>
+        <div class="bento-grid" style="margin-top: 1rem;">
+          <div class="card" style="text-align: center;">
+            <img src={SITE.sponsor.wechatQr} alt="微信赞赏码" width="180" loading="lazy" />
+            <p><strong>微信赞赏</strong></p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <img src={SITE.sponsor.alipayQr} alt="支付宝赞赏码" width="180" loading="lazy" />
+            <p><strong>支付宝赞赏</strong></p>
+          </div>
         </div>
-        <div class="card" style="text-align: center;">
-          <img src={SITE.sponsor.alipayQr} alt="支付宝赞赏码" width="220" loading="lazy" />
-          <p><strong>支付宝 · Alipay</strong></p>
-        </div>
-      </div>
-    </details>
+      </details>
+    </div>
   </div>
 </BaseLayout>

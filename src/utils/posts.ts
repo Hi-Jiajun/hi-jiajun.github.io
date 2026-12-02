@@ -30,17 +30,17 @@ export function getSourceMeta(source: PostSource): {
 } {
   if (source === 'ai') {
     return {
-      label: 'AI 生成',
-      shortLabel: 'AI',
+      label: '自动整理',
+      shortLabel: '整理',
       className: 'source-badge source-ai',
-      description: '由自动化工作流基于仓库提交记录或技术资料整理生成，经人工审核发布',
+      description: '基于仓库提交记录自动整理，经人工校对发布',
     };
   }
   return {
-    label: '手写原创',
+    label: '手写笔记',
     shortLabel: '手写',
     className: 'source-badge source-manual',
-    description: '作者亲手撰写与实机记录',
+    description: '作者亲手撰写的实践记录',
   };
 }
 

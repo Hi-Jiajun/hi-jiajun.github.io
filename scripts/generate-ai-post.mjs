@@ -133,7 +133,14 @@ async function gatherWeeklyContext() {
   const since = new Date(Date.now() - days * 86400 * 1000);
   const repos = await ghFetch(`/users/${OWNER}/repos?per_page=30&sort=pushed&type=owner`);
   const active = repos
-    .filter((r) => !r.fork && !r.private && r.name !== 'hi-jiajun.github.io' && new Date(r.pushed_at) >= since)
+    .filter(
+      (r) =>
+        !r.fork &&
+        !r.private &&
+        !r.archived &&
+        !['hi-jiajun.github.io', 'Hi-Jiajun', 'picx-images-hosting'].includes(r.name) &&
+        new Date(r.pushed_at) >= since
+    )
     .slice(0, 5);
 
   if (active.length === 0) return null;
@@ -153,7 +160,7 @@ async function gatherWeeklyContext() {
 
   return {
     aiRepo: '',
-    promptContext: `请根据以下最近 ${days} 天 GitHub 账号 ${OWNER} 公开仓库的真实提交记录，撰写一篇中文「工作台周报 / 近期进展汇总」博客文章：\n\n${summaries.join('\n\n')}`,
+    promptContext: `请根据以下最近 ${days} 天 GitHub 账号 ${OWNER} 公开仓库的真实提交记录，整理一篇平实自然的中文阶段开发笔记：\n\n${summaries.join('\n\n')}`,
   };
 }
 
@@ -191,16 +198,16 @@ function gatherTopicContext() {
 }
 
 async function callLlm(userPrompt) {
-  const systemPrompt = `你是技术作者 Hi-Jiajun 的博客写作助手。请严格遵循以下规则：
-1. 只陈述输入资料中明确出现的事实、版本号、工具名和边界，严禁编造基准测试数字或未测通的结论。
-2. 风格简洁务实、偏向工程一线笔记，适当使用 Markdown 标题、表格、代码块和 GitHub Callout（如 > [!NOTE]）。
-3. 必须严格输出合法 JSON 对象，不要包含额外解释，字段如下：
+  const systemPrompt = `你是开发者 KiLiminal (Hi-Jiajun) 的技术笔记整理助手。请严格遵循以下写作准则：
+1. 只陈述输入材料中明确存在的事实、版本与功能边界，严禁编造测试数据、严禁推测「下周待办」或拔高意义。
+2. 文风必须克制、自然、平实，像真人工程师随手记下的干净笔记：禁止使用 Emoji、禁止使用间隔号字符（U+00B7）、禁止滥用破折号（——），严禁出现「工作台」「底座」「赋能」「矩阵」「闭环」「遥测」等套话。
+3. 必须严格输出合法 JSON 对象，字段如下：
 {
   "slug": "kebab-case-english-slug",
-  "title": "中文文章标题",
-  "summary": "60~110字的中文摘要",
+  "title": "自然简洁的中文标题（不含周报套话与 Emoji）",
+  "summary": "50~95字的平实中文摘要",
   "tags": ["标签1", "标签2", "标签3"],
-  "body": "Markdown 正文（不要包含 YAML frontmatter 和一级标题 #）"
+  "body": "Markdown 正文（不含 YAML frontmatter 和一级标题 #，不含间隔号 U+00B7）"
 }`;
 
   const res = await fetch(`${LLM_BASE_URL}/chat/completions`, {
@@ -300,21 +307,22 @@ async function main() {
     filePath = path.join(postsDir, `${datePart}-${safeSlug}-${Date.now().toString().slice(-4)}.md`);
   }
 
-  const tags = Array.isArray(generated.tags) && generated.tags.length > 0 ? generated.tags.slice(0, 5) : ['工作台'];
-  const formattedTags = tags.map((t) => `"${String(t).replace(/"/g, '\\"')}"`).join(', ');
+  const cleanStr = (s) => String(s || '').replace(/\u00b7/g, '/');
+  const tags = Array.isArray(generated.tags) && generated.tags.length > 0 ? generated.tags.slice(0, 5) : ['技术笔记'];
+  const formattedTags = tags.map((t) => `"${cleanStr(t).replace(/"/g, '\\"')}"`).join(', ');
   const aiRepoLine = ctx.aiRepo ? `aiRepo: "${ctx.aiRepo}"\n` : '';
 
   const md = `---
-title: "${String(generated.title).replace(/"/g, '\\"')}"
+title: "${cleanStr(generated.title).replace(/"/g, '\\"')}"
 date: ${iso}
-summary: "${String(generated.summary || '').replace(/"/g, '\\"')}"
+summary: "${cleanStr(generated.summary).replace(/"/g, '\\"')}"
 tags: [${formattedTags}]
 source: "ai"
 aiModel: "${LLM_MODEL.replace(/"/g, '\\"')}"
 ${aiRepoLine}draft: false
 ---
 
-${String(generated.body || '').trim()}
+${cleanStr(generated.body).trim()}
 `;
 
   if (dryRun) {

@@ -52,22 +52,16 @@ const editUrl = `${SITE.repo}/blob/main/${sourcePath}`;
     <header class="article-header">
       <div class="post-meta">
         <span class={sourceMeta.className} title={sourceMeta.description}>{sourceMeta.label}</span>
-        <span>·</span>
+        <span class="meta-sep">/</span>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         {post.data.updated && (
           <>
-            <span>·</span>
+            <span class="meta-sep">/</span>
             <span>更新于 {formatDate(post.data.updated)}</span>
           </>
         )}
-        <span>·</span>
-        <span>约 {words} 字 / {minutes} 分钟</span>
-        {post.data.aiModel && (
-          <>
-            <span>·</span>
-            <span>模型：{post.data.aiModel}</span>
-          </>
-        )}
+        <span class="meta-sep">/</span>
+        <span>约 {words} 字，阅读约 {minutes} 分钟</span>
       </div>
 
       <h1>{post.data.title}</h1>
@@ -86,9 +80,11 @@ const editUrl = `${SITE.repo}/blob/main/${sourcePath}`;
           <button type="button" class="reader-btn" data-font="sm">小</button>
           <button type="button" class="reader-btn active" data-font="md">默认</button>
           <button type="button" class="reader-btn" data-font="lg">大</button>
-          <span style="margin-left:0.35rem;">版式</span>
-          <button type="button" class="reader-btn active" data-width="normal">标准</button>
-          <button type="button" class="reader-btn" data-width="wide">宽栏</button>
+          <span class="reader-width-group" style="display:inline-flex; align-items:center; gap:0.3rem; margin-left:0.35rem;">
+            <span>版式</span>
+            <button type="button" class="reader-btn active" data-width="normal">标准</button>
+            <button type="button" class="reader-btn" data-width="wide">宽栏</button>
+          </span>
         </div>
       </div>
     </header>
@@ -111,9 +107,9 @@ const editUrl = `${SITE.repo}/blob/main/${sourcePath}`;
         {post.data.source === 'ai' && (
           <div class="prose">
             <div class="callout callout-note" style="margin-top:0;">
-              <div class="callout-title">AI Generated Note</div>
+              <div class="callout-title">自动整理说明</div>
               <p>
-                本文由自动化工作流基于公开仓库记录整理生成，并经人工审核发布。
+                本文依据公开仓库的提交记录自动整理，并经人工核对后发布。
                 {post.data.aiRepo && (
                   <> 关联仓库：<a href={`https://github.com/${post.data.aiRepo}`} target="_blank" rel="noopener noreferrer">{post.data.aiRepo}</a>。</>
                 )}
@@ -160,7 +156,7 @@ const editUrl = `${SITE.repo}/blob/main/${sourcePath}`;
                 return (
                   <a class="related-card" href={`/posts/${getPostSlug(rel)}/`}>
                     <span class="related-card-meta">
-                      {formatDate(rel.data.date)} · {relMeta.shortLabel}
+                      {formatDate(rel.data.date)} / {relMeta.shortLabel}
                     </span>
                     <span class="related-card-title">{rel.data.title}</span>
                   </a>
@@ -178,7 +174,7 @@ const editUrl = `${SITE.repo}/blob/main/${sourcePath}`;
 
       {tocHeadings.length >= 2 && (
         <aside class="toc-rail" aria-label="文章目录">
-          <p class="toc-rail-title">ON THIS PAGE</p>
+          <p class="toc-rail-title">本文目录</p>
           <ul class="toc-list">
             {tocHeadings.map((heading) => (
               <li class={`depth-${heading.depth}`}>
@@ -264,11 +260,11 @@ const editUrl = `${SITE.repo}/blob/main/${sourcePath}`;
 
       // 3. Transform GitHub-style Callouts: > [!NOTE] ...
       const calloutLabels = {
-        note: 'Note',
-        tip: 'Tip',
-        important: 'Important',
-        warning: 'Warning',
-        caution: 'Caution',
+        note: '补充说明',
+        tip: '提示',
+        important: '重点',
+        warning: '注意',
+        caution: '警示',
       };
       document.querySelectorAll('.prose blockquote').forEach((bq) => {
         const firstP = bq.querySelector('p:first-child');

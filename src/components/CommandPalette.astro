@@ -4,7 +4,7 @@ import { PROJECTS, SITE } from '../config';
 const serializedProjects = PROJECTS.map((p) => ({
   type: 'project',
   title: p.name,
-  subtitle: `${p.language} · ${p.status} — ${p.summary}`,
+  subtitle: `${p.language} / ${p.status} - ${p.summary}`,
   url: p.repo,
   external: true,
   searchText: `${p.name} ${p.language} ${p.status} ${p.summary}`.toLowerCase(),
@@ -52,11 +52,11 @@ const serializedProjects = PROJECTS.map((p) => ({
     let currentItems = [];
 
     const actions = [
-      { type: 'action', id: 'theme', title: '切换浅色 / 深色主题', subtitle: 'Switch color scheme', searchText: 'theme dark light 主题 暗黑 浅色 切换' },
-      { type: 'action', url: '/posts/', title: '前往文章归档', subtitle: '/posts/', searchText: 'posts archive 文章 归档' },
-      { type: 'action', url: '/projects/', title: '前往开源项目矩阵', subtitle: '/projects/', searchText: 'projects repos 项目 开源' },
-      { type: 'action', url: '/tags/', title: '前往标签索引', subtitle: '/tags/', searchText: 'tags 标签' },
-      { type: 'action', url: '/about/', title: '前往关于与赞助页', subtitle: '/about/', searchText: 'about sponsor 关于 赞助' },
+      { type: 'action', id: 'theme', title: '切换浅色 / 深色外观', subtitle: '切换页面配色模式', searchText: 'theme dark light 主题 暗黑 浅色 切换 外观' },
+      { type: 'action', url: '/posts/', title: '浏览全部文章', subtitle: '/posts/', searchText: 'posts archive 文章 归档' },
+      { type: 'action', url: '/projects/', title: '浏览开源项目', subtitle: '/projects/', searchText: 'projects repos 项目 开源' },
+      { type: 'action', url: '/tags/', title: '浏览文章标签', subtitle: '/tags/', searchText: 'tags 标签' },
+      { type: 'action', url: '/about/', title: '关于与联系方式', subtitle: '/about/', searchText: 'about sponsor 关于 赞助' },
       { type: 'action', url: siteGithub, external: true, title: '打开 GitHub 主页', subtitle: 'github.com/Hi-Jiajun', searchText: 'github profile 主页' },
       { type: 'action', url: siteBilibili, external: true, title: '打开 Bilibili 主页', subtitle: 'space.bilibili.com/474179427', searchText: 'bilibili b站 视频' },
       { type: 'action', url: '/rss.xml', external: true, title: '打开 RSS 订阅源', subtitle: '/rss.xml', searchText: 'rss feed 订阅' },
@@ -149,7 +149,7 @@ const serializedProjects = PROJECTS.map((p) => ({
           type: 'post',
           title: doc.title,
           subtitle: extractSnippet(doc, terms),
-          badge: `${doc.source === 'ai' ? 'AI' : '手写'} · ${doc.date}`,
+          badge: `${doc.source === 'ai' ? '整理' : '手写'} / ${doc.date}`,
           url: `/posts/${encodeURIComponent(doc.slug)}/`,
         }));
 
@@ -171,11 +171,11 @@ const serializedProjects = PROJECTS.map((p) => ({
 
       let html = '';
       let offset = 0;
-      html += renderGroup('文章 · Posts', matchedPosts, terms, offset);
+      html += renderGroup('文章', matchedPosts, terms, offset);
       offset += matchedPosts.length;
-      html += renderGroup('开源项目 · Repositories', matchedProjects, terms, offset);
+      html += renderGroup('开源项目', matchedProjects, terms, offset);
       offset += matchedProjects.length;
-      html += renderGroup('快捷操作 · Actions', matchedActions, terms, offset);
+      html += renderGroup('快捷操作', matchedActions, terms, offset);
       resultsEl.innerHTML = html;
 
       resultsEl.querySelectorAll('.cmd-item').forEach((btn) => {

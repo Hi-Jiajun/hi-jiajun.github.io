@@ -18,15 +18,15 @@ for (const post of posts) {
 const years = Array.from(grouped.entries()).sort((a, b) => b[0] - a[0]);
 ---
 
-<BaseLayout title="文章归档" description="所有已发布的博客文章与技术笔记归档（支持按手写/AI来源与标签筛选）。">
+<BaseLayout title="文章" description="全部技术笔记与阶段整理，支持按来源与标签筛选。">
   <div class="article-header">
-    <p class="hero-kicker">ARCHIVE · {posts.length} POSTS</p>
-    <h1>文章归档</h1>
+    <p class="page-kicker">共 {posts.length} 篇文章</p>
+    <h1>文章</h1>
 
     <div id="archive-source-filters" class="source-filter-row" role="tablist" aria-label="按文章来源筛选">
       <button type="button" class="filter-tab active" data-source="all">全部 ({posts.length})</button>
-      <button type="button" class="filter-tab" data-source="manual">手写原创 ({manualCount})</button>
-      <button type="button" class="filter-tab" data-source="ai">AI 生成 ({aiCount})</button>
+      <button type="button" class="filter-tab" data-source="manual">手写笔记 ({manualCount})</button>
+      <button type="button" class="filter-tab" data-source="ai">自动整理 ({aiCount})</button>
     </div>
 
     {tags.length > 0 && (

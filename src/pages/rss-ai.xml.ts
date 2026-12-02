@@ -6,8 +6,8 @@ import { buildRssItems, getPublishedPosts } from '../utils/posts';
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts('ai');
   return rss({
-    title: `${SITE.title} · AI 生成`,
-    description: `${SITE.description}（仅包含自动化 AI 生成并审核发布的文章）`,
+    title: `${SITE.title} - 自动整理`,
+    description: `${SITE.description}（依据仓库提交记录自动整理并经校对的文章）`,
     site: context.site ?? SITE.url,
     items: buildRssItems(posts),
     customData: '<language>zh-cn</language>',

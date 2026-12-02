@@ -6,8 +6,8 @@ import { buildRssItems, getPublishedPosts } from '../utils/posts';
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts('manual');
   return rss({
-    title: `${SITE.title} · 手写原创`,
-    description: `${SITE.description}（仅包含作者手写原创文章）`,
+    title: `${SITE.title} - 手写笔记`,
+    description: `${SITE.description}（作者亲手撰写的技术笔记）`,
     site: context.site ?? SITE.url,
     items: buildRssItems(posts),
     customData: '<language>zh-cn</language>',

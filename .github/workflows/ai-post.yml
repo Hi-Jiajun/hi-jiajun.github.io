@@ -83,8 +83,8 @@ jobs:
           git push -u origin "$BRANCH"
           gh label create "ai-generated" --color "4F46E5" --description "AI generated blog draft" --force || true
           gh pr create \
-            --title "🤖 AI 草稿: ${{ steps.gen.outputs.post_title }}" \
-            --body "由 \`AI Auto Post PR\` 工作流在 DeepSeek 谷价/预算守卫下自动生成（\`source: \"ai\"\`）。请审核正文事实与边界描述后合并发布：\`${{ steps.gen.outputs.post_path }}\`。" \
+            --title "文稿整理: ${{ steps.gen.outputs.post_title }}" \
+            --body "由自动整理工作流在 DeepSeek 谷价时段生成（\`source: \"ai\"\`）。请核对正文细节后合并发布：\`${{ steps.gen.outputs.post_path }}\`。" \
             --label "ai-generated" \
             --base main \
             --head "$BRANCH"
