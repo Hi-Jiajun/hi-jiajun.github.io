@@ -12,20 +12,14 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
 <BaseLayout title={SITE.title} description={SITE.description}>
   <section class="bento-hero">
     <div class="hero-main-card">
-      <div>
-        <div class="identity-row">
-          <img class="avatar-img" src={SITE.avatar} alt={SITE.author} width="56" height="56" />
-          <div>
-            <p class="page-kicker">{SITE.location}  /  系统与底层工程</p>
-            <h1>
-              {SITE.titleShort}<span class="handle-tag">@{SITE.handle}</span>
-            </h1>
-          </div>
+      <div class="identity-row" style="margin-bottom: 1.35rem;">
+        <img class="avatar-img" src={SITE.avatar} alt={SITE.author} width="64" height="64" style="width:64px; height:64px; border-radius:17px;" />
+        <div>
+          <h1>
+            {SITE.titleShort}<span class="handle-tag">@{SITE.handle}</span>
+          </h1>
+          <p class="page-kicker" style="margin: 0.28rem 0 0;">hi-jiajun.github.io</p>
         </div>
-
-        <p class="hero-bio">
-          平时主要写用户态网络转发、操作系统内核驱动与开发辅助工具。偏爱小而直接的实现，在真机上测通什么、还有哪些限制没解决，都会在这里如实记下来。
-        </p>
       </div>
 
       <div class="hero-actions">
