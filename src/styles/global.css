@@ -401,8 +401,26 @@ html[data-theme="dark"] .theme-icon-moon {
   box-shadow: var(--shadow);
 }
 
+.tile-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.tile-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .tile-label {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--muted);
   font-weight: 500;
 }
